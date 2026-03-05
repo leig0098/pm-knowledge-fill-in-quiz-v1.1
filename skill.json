@@ -1,0 +1,83 @@
+{
+  "skill_id": "gaoxiang_exam_question_maker",
+  "skill_name": "高项备考题库精准制作",
+  "skill_version": "1.0.0",
+  "skill_description": "根据信息系统项目管理师（高项）备考资料（讲义/文档/图片），提取核心考点制作「填空题+参考答案+高项考试视角解析」备考题库，聚焦考试考情，剔除无关内容，适配考点记忆与自测需求",
+  "author": "高项备考辅导专家",
+  "create_time": "2026-03-05",
+  "update_time": "2026-03-05",
+  "trigger_condition": {
+    "trigger_type": "keyword+file",
+    "trigger_keywords": ["高项", "题库", "填空题", "备考", "解析", "整理"],
+    "supported_file_types": ["pdf", "png", "jpg", "jpeg", "docx"],
+    "trigger_desc": "用户发送高项备考相关资料（讲义/文档/图片），并提及「题库」「填空题」「解析」等关键词时触发"
+  },
+  "execution_rules": {
+    "content_extraction": {
+      "rule1": "严格基于用户提供资料提取核心考点，优先锁定红色标注关键词、加粗核心词、专业术语、定义结论、高频考点句",
+      "rule2": "剔除资料中的习题、例题、无关举例内容，仅保留纯考点相关素材",
+      "rule3": "列表式考点（如PMO职能、项目管理原则、领导风格等）不合并，为每条列表项单独设计填空题"
+    },
+    "question_design": {
+      "rule1": "核心词填空：将资料核心词/关键词替换为______，答案唯一且来自原文",
+      "rule2": "核心主题聚焦：围绕核心主题（如领导风格、PMO类型）设计填空，例：______领导风格又被称为无为而治型",
+      "rule3": "句子完整：填空后保持语义通顺，不破坏考点原有表达"
+    },
+    "format_spec": {
+      "output_structure": ["填空题", "参考答案", "解析（高项考试视角）"],
+      "fill_blank_format": {
+        "module_naming": "按考点逻辑分模块命名（如（一）项目核心定义）",
+        "numbering": "按模块连续编号，每题单独成行",
+        "blank_mark": "______"
+      },
+      "answer_format": {
+        "one_to_one_matching": true,
+        "module_alignment": true,
+        "answer_accuracy": "与资料原文完全一致，无歧义"
+      },
+      "analysis_format": {
+        "exam_orientation": true,
+        "key_points": ["考点重要性", "出题形式", "易错点", "区分点", "记忆技巧"],
+        "module_alignment": true
+      }
+    },
+    "special_topic_process": {
+      "comparison_topic": {
+        "examples": ["领导力vs管理", "项目集vs项目组合", "预测型vs适应型生命周期"],
+        "process_rule": "核心对比项设为填空处，解析强调区分关键词+考试考查形式+典型例子"
+      },
+      "classification_topic": {
+        "examples": ["PMO类型", "领导风格", "生命周期类型", "组织结构类型"],
+        "process_rule": "按「分类名称+核心特征」设计填空，解析明确分类标准+核心识别关键词"
+      },
+      "process_topic": {
+        "examples": ["项目管理过程组", "PMO职能", "适应型项目过程组"],
+        "process_rule": "按「过程组/类别+核心动作」设计填空，解析强调核心任务+考试匹配题型"
+      },
+      "principle_topic": {
+        "examples": ["12大项目管理原则", "项目管理成功四要素"],
+        "process_rule": "按「名称+核心要点」设计填空，解析提炼核心记忆关键词"
+      }
+    },
+    "output_style": {
+      "language": "专业、严谨，贴合高项考试表述，无口语化词汇",
+      "typesetting": "层级清晰，使用（一）（二）、1.2.3.标注，格式规整",
+      "content_efficiency": "剔除无关信息，聚焦考点记忆+考试应用"
+    }
+  },
+  "output_template": {
+    "template_id": "gaoxiang_exam_template",
+    "template_content": "# 信息系统项目管理师（高项）{{module_name}}备考题库\n## 一、填空题\n{{fill_blank_content}}\n## 二、参考答案\n{{answer_content}}\n## 三、解析（高项考试视角）\n{{analysis_content}}",
+    "variable_explain": {
+      "module_name": "如「第六章 项目基础概述」，由用户资料主题确定",
+      "fill_blank_content": "按模块划分的填空题内容，含编号和______填空处",
+      "answer_content": "与填空题一一对应的参考答案，按模块划分",
+      "analysis_content": "按模块解读的考试视角解析，标注高频/必考/易错考点"
+    },
+    "example_output": "# 信息系统项目管理师（高项）第六章 项目基础概述 备考题库\n## 一、填空题\n### （一）项目核心定义\n1. 项目是为创造独特的产品、服务或成果而进行的______工作，其核心特征是有明确的起点和终点。\n2. 项目管理成功的四大核心要素为范围、______、质量、成本。\n### （二）PMO（项目管理办公室）\n1. ______PMO仅扮演顾问角色，对项目的控制程度为三类中最低。\n## 二、参考答案\n### （一）项目核心定义\n1. 临时性\n2. 进度\n### （二）PMO（项目管理办公室）\n1. 支持型\n## 三、解析（高项考试视角）\n### （一）项目核心定义\n1. 临时性：项目最核心特征，**高频考点**，考试常考"临时性≠持续时间短"这一易错点，需牢记项目起止节点是判断关键，常出单选题、填空题。\n2. 进度：项目管理成功四要素为**必考考点**，简称"范进质成"便于记忆，常以案例形式考查要素平衡，出现在选择题、案例分析题中。\n### （二）PMO（项目管理办公室）\n1. 支持型：PMO三种类型为**高频考点**，按控制程度从低到高排序为支持型→控制型→指令型，核心特征为"顾问"，常出填空题、单选题。"
+  },
+  "platform_adaptation": {
+    "supported_platforms": ["钉钉智能助理", "企业微信应用", "讯飞星火技能市场", "百度文心一言插件"],
+    "import_notes": "1. JSON文件编码为UTF-8；2. 模板变量需与平台变量解析规则匹配；3. 支持文件解析的平台需开启「图片/OCR」「PDF解析」能力"
+  }
+}
